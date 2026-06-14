@@ -14,6 +14,9 @@ const PORT = 3000;
 app.set('views', path.join(__dirname, 'app_server', 'views'));
 app.set('view engine', 'hbs');
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+
 // Serve static assets from the public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
