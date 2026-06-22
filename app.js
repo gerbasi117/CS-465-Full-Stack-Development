@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const hbs = require('hbs');
+const cors = require('cors');
 
 const indexRouter = require('./app_server/routes/index');
 require('./app_api/models/db');
@@ -16,6 +17,7 @@ app.set('view engine', 'hbs');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(cors());
 
 // Serve static assets from the public folder
 app.use(express.static(path.join(__dirname, 'public')));

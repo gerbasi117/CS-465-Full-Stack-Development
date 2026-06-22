@@ -85,9 +85,33 @@ const tripsUpdateTrip = async (req, res) => {
   }
 };
 
+
+// DELETE: /api/trips/:tripCode
+const tripsDeleteTrip = async (req, res) => {
+  try {
+    if (!req.params.tripCode) {
+      return res.status(400).json({ message: 'Trip code is required' });
+    }
+
+    const deletedTrip = await Trip.findOneAndDelete({ code: req.params.tripCode });
+
+    if (!deletedTrip) {
+      return res.status(404).json({ message: 'Trip code not found' });
+    }
+
+    return res.status(200).json({
+      message: 'Trip deleted successfully',
+      trip: deletedTrip
+    });
+  } catch (err) {
+    return res.status(500).json(err);
+  }
+};
+
 module.exports = {
   tripsList,
   tripsFindByCode,
   tripsAddTrip,
-  tripsUpdateTrip
+  tripsUpdateTrip,
+  tripsDeleteTrip
 };

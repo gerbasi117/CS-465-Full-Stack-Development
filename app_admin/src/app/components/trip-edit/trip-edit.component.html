@@ -1,0 +1,56 @@
+<div class="card border-primary mb-4">
+  <div class="card-header bg-primary text-white">
+    Edit Trip: {{ trip.code }}
+  </div>
+
+  <div class="card-body">
+    <form (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Code</label>
+          <input class="form-control" [(ngModel)]="trip.code" name="code" readonly>
+        </div>
+
+        <div class="col-md-8">
+          <label class="form-label">Name</label>
+          <input class="form-control" [(ngModel)]="trip.name" name="name" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Length</label>
+          <input class="form-control" [(ngModel)]="trip.length" name="length" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Start</label>
+          <input class="form-control" [(ngModel)]="trip.start" name="start" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">Per Person</label>
+          <input class="form-control" [(ngModel)]="trip.perPerson" name="perPerson" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Resort</label>
+          <input class="form-control" [(ngModel)]="trip.resort" name="resort" required>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Image</label>
+          <input class="form-control" [(ngModel)]="trip.image" name="image" required>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="trip.description" name="description" required></textarea>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2">
+        <button class="btn btn-success" type="submit">Update Trip</button>
+        <button class="btn btn-secondary" type="button" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

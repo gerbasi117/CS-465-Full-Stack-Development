@@ -1,0 +1,20 @@
+<div class="card h-100 shadow-sm">
+  <img class="card-img-top" [src]="'http://localhost:3000/images/' + trip.image" [alt]="trip.name">
+
+  <div class="card-body">
+    <h5 class="card-title">{{ trip.name }}</h5>
+    <p class="card-text">{{ trip.description }}</p>
+    <ul class="list-unstyled small">
+      <li><strong>Code:</strong> {{ trip.code }}</li>
+      <li><strong>Length:</strong> {{ trip.length }}</li>
+      <li><strong>Start:</strong> {{ trip.start | date }}</li>
+      <li><strong>Resort:</strong> {{ trip.resort }}</li>
+      <li><strong>Per Person:</strong> ${{ trip.perPerson }}</li>
+    </ul>
+  </div>
+
+  <div class="card-footer d-flex gap-2">
+    <button class="btn btn-sm btn-primary" (click)="onEdit()">Edit</button>
+    <button class="btn btn-sm btn-outline-danger" (click)="onDelete()">Delete</button>
+  </div>
+</div>
