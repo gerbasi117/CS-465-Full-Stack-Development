@@ -1,9 +1,13 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
   <div class="container">
     <span class="navbar-brand">Travlr Getaways Admin</span>
+    <button class="btn btn-outline-light btn-sm" *ngIf="loggedIn()" (click)="logout()">
+      Logout
+    </button>
   </div>
 </nav>
 
 <main class="container">
-  <app-trip-list></app-trip-list>
+  <app-login *ngIf="!loggedIn()"></app-login>
+  <app-trip-list *ngIf="loggedIn()"></app-trip-list>
 </main>

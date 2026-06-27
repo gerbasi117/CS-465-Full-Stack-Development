@@ -1,0 +1,29 @@
+<div class="card mx-auto shadow-sm" style="max-width: 500px;">
+  <div class="card-header bg-primary text-white">
+    Admin Login
+  </div>
+
+  <div class="card-body">
+    <p class="text-muted">
+      Sign in to access the Travlr Getaways administration tools.
+    </p>
+
+    <form (ngSubmit)="onLogin()">
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" [(ngModel)]="credentials.email" name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" [(ngModel)]="credentials.password" name="password" required>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+
+    <div class="alert alert-info mt-3" *ngIf="message">
+      {{ message }}
+    </div>
+  </div>
+</div>

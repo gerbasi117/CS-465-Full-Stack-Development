@@ -23,3 +23,4 @@ process.on('SIGINT', async () => {
 });
 
 require('./travlr');
+require('./users');
